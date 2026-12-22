@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Drengsson | Myndbandagerð og ljósmyndun</title>
-<meta name="description" content="Stefán Drengsson vinnur myndbönd og ljósmyndir fyrir fyrirtæki. Raunverulegt fólk og sögur, ásamt vefsíðugerð og efni fyrir samfélagsmiðla." />
+<title>Drengsson | Myndbandagerð, ljósmyndun og vefsíðugerð</title>
+<meta name="description" content="Stefán Drengsson finnur söguna, skrifar, myndar og klippir. Myndbönd, ljósmyndir, vefsíður og markaðsefni fyrir fyrirtæki, frá hugmynd að tilbúnu efni." />
 <link rel="canonical" href="https://www.drengsson.is/" />
 <link rel="alternate" hreflang="en" href="https://www.drengsson.is/en.html" />
 <link rel="alternate" hreflang="is" href="https://www.drengsson.is/" />
@@ -12,17 +12,17 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Drengsson" />
-<meta property="og:title" content="Drengsson | Myndbandagerð og ljósmyndun" />
-<meta property="og:description" content="Stefán Drengsson vinnur myndbönd og ljósmyndir fyrir fyrirtæki. Raunverulegt fólk og sögur, ásamt vefsíðugerð og efni fyrir samfélagsmiðla." />
+<meta property="og:title" content="Drengsson | Myndbandagerð, ljósmyndun og vefsíðugerð" />
+<meta property="og:description" content="Stefán Drengsson finnur söguna, skrifar, myndar og klippir. Myndbönd, ljósmyndir, vefsíður og markaðsefni fyrir fyrirtæki, frá hugmynd að tilbúnu efni." />
 <meta property="og:url" content="https://www.drengsson.is/" />
 <meta property="og:locale" content="is_IS" />
 <meta property="og:locale:alternate" content="en_US" />
-<meta property="og:image" content="https://www.drengsson.is/og-image.png" />
-<meta property="og:image:alt" content="Stefán Drengsson — kvikmyndagerðarmaður og ljósmyndari" />
+<meta property="og:image" content="https://www.drengsson.is/og-image.jpg" />
+<meta property="og:image:alt" content="Stefán Drengsson" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Drengsson | Myndbandagerð og ljósmyndun" />
-<meta name="twitter:description" content="Stefán Drengsson vinnur myndbönd og ljósmyndir fyrir fyrirtæki. Raunverulegt fólk og sögur, ásamt vefsíðugerð og efni fyrir samfélagsmiðla." />
-<meta name="twitter:image" content="https://www.drengsson.is/og-image.png" />
+<meta name="twitter:title" content="Drengsson | Myndbandagerð, ljósmyndun og vefsíðugerð" />
+<meta name="twitter:description" content="Stefán Drengsson finnur söguna, skrifar, myndar og klippir. Myndbönd, ljósmyndir, vefsíður og markaðsefni fyrir fyrirtæki, frá hugmynd að tilbúnu efni." />
+<meta name="twitter:image" content="https://www.drengsson.is/og-image.jpg" />
 
 <meta name="theme-color" content="#0b0b0a" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0a'/%3E%3Cg fill='none' stroke='%23f4f1ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13,7 L7,7 L7,13'/%3E%3Cpath d='M19,7 L25,7 L25,13'/%3E%3Cpath d='M25,19 L25,25 L19,25'/%3E%3Cpath d='M13,25 L7,25 L7,19'/%3E%3C/g%3E%3C/svg%3E" />
@@ -43,7 +43,7 @@
       "legalName": "Drengsson Pics ehf",
       "url": "https://www.drengsson.is/",
       "email": "mailto:stefan@drengsson.is",
-      "image": "https://www.drengsson.is/og-image.png",
+      "image": "https://www.drengsson.is/og-image.jpg",
       "taxID": "5311092360",
       "vatID": "IS103107",
       "areaServed": { "@type": "Country", "name": "Iceland" },
@@ -89,7 +89,7 @@
     --bg-alt:#121110;
     --fg:#f4f1ea;
     --muted:#b3ac9e;
-    --muted-dim:#8a8377;
+    --muted-dim:#9a9285;
     --line:#3a3630;
     --line-soft:#221f1b;
     --serif:'Fraunces', ui-serif, Georgia, serif;
@@ -147,47 +147,22 @@
   @media (max-width:859px){ .site-header .nav-actions .btn-outline{ display:none; } }
   @media (min-width:860px){ .nav-desktop{ display:flex; } .nav-toggle{ display:none; } .nav-mobile{ display:none !important; } }
 
-  .hero{ position:relative; overflow:hidden; overflow:clip; padding-block:clamp(72px, 14vw, 160px) clamp(56px, 10vw, 112px); }
-  .hero .container{ position:relative; z-index:1; }
-  .eyebrow{ font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
-  .hero h1{ font-size:clamp(2.4rem, 6.4vw, 4.6rem); max-width:16ch; }
-  .hero-intro{ margin-top:24px; max-width:46ch; font-size:clamp(1.02rem, 1.6vw, 1.18rem); color:var(--muted); }
-  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:40px; }
-
-  .grain-overlay{ position:fixed; inset:0; z-index:200; pointer-events:none; opacity:.05; mix-blend-mode:overlay; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHR5cGU9J21hdHJpeCcgdmFsdWVzPScwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMCAxICAwIDAgMCAwLjUgMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg=="); background-repeat:repeat; }
-  .vignette-overlay{ position:fixed; inset:0; z-index:199; pointer-events:none; background:radial-gradient(circle at 50% 22%, transparent 45%, rgba(0,0,0,.3) 100%); }
-
-  .hero-deco{ position:absolute; inset:0; z-index:0; pointer-events:none; }
-  .hero-light{ position:absolute; top:0; right:0; width:64%; max-width:680px; aspect-ratio:1; background:radial-gradient(circle at 58% 42%, rgba(249,227,182,.32), rgba(247,224,180,.1) 40%, transparent 68%); filter:blur(30px); transform:translate(30%, -34%); }
-  .hero-light-beam{ position:absolute; top:0; right:0; width:46%; max-width:420px; height:120%; background:linear-gradient(200deg, rgba(249,227,182,.14), transparent 62%); filter:blur(18px); transform:translate(22%, -8%) rotate(-8deg); }
-  .hero-light-low{ position:absolute; bottom:0; left:0; width:40%; max-width:380px; aspect-ratio:1; background:radial-gradient(circle at 50% 50%, rgba(244,241,234,.07), transparent 72%); filter:blur(38px); transform:translate(-28%, 34%); }
-  .hero-frame-corner{ position:absolute; width:clamp(26px, 4.5vw, 46px); height:clamp(26px, 4.5vw, 46px); border-color:rgba(244,241,234,.55); border-style:solid; }
-  .hero-frame-corner.f-tl{ top:clamp(20px, 6vw, 64px); left:clamp(0px, 2vw, 24px); border-width:1.5px 0 0 1.5px; }
-  .hero-frame-corner.f-br{ bottom:clamp(16px, 5vw, 48px); right:clamp(0px, 2vw, 24px); border-width:0 1.5px 1.5px 0; }
-  .frame-tick{ position:absolute; width:9px; height:9px; top:clamp(52px, 9vw, 96px); left:clamp(30px, 6vw, 54px); }
-  .frame-tick::before,.frame-tick::after{ content:""; position:absolute; background:rgba(244,241,234,.5); }
-  .frame-tick::before{ top:50%; left:0; right:0; height:1px; transform:translateY(-50%); }
-  .frame-tick::after{ left:50%; top:0; bottom:0; width:1px; transform:translateX(-50%); }
-  @media (max-width:640px){
-    .hero-frame-corner{ width:20px; height:20px; }
-    .hero-frame-corner.f-tl{ top:12px; left:0; }
-    .hero-frame-corner.f-br{ bottom:12px; right:0; }
-    .hero-light{ width:80%; transform:translate(28%, -28%); }
-    .hero-light-beam{ display:none; }
-    .hero-light-low{ width:55%; transform:translate(-26%, 28%); }
-    .frame-tick{ display:none; }
-  }
-  .trace-accent{ display:block; width:132px; height:46px; margin:14px 0 4px -4px; opacity:.85; pointer-events:none; }
-  @media (max-width:640px){ .trace-accent{ display:none; } }
-
-  .portrait-frame{ position:relative; }
-  .portrait-frame::before,.portrait-frame::after{ content:""; position:absolute; width:34px; height:34px; border-color:rgba(244,241,234,.55); border-style:solid; pointer-events:none; }
-  .portrait-frame::before{ top:-14px; left:-14px; border-width:1.5px 0 0 1.5px; }
-  .portrait-frame::after{ bottom:-14px; right:-14px; border-width:0 1.5px 1.5px 0; }
-  @media (max-width:640px){
-    .portrait-frame::before,.portrait-frame::after{ width:20px; height:20px; }
-    .portrait-frame::before{ top:-10px; left:-10px; }
-    .portrait-frame::after{ bottom:-10px; right:-10px; }
+  .hero{ position:relative; overflow:hidden; overflow:clip; padding:0; background:#000; }
+  .hero .container{ position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; min-height:min(86vh, 820px); padding-block:72px; }
+  .hero-photo{ position:absolute; top:0; right:max(0px, calc(50% - 720px)); height:100%; aspect-ratio:1; }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; }
+  .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 30%, transparent 48%), linear-gradient(0deg, #000 0%, transparent 22%); }
+  .eyebrow{ font-size:.95rem; color:var(--muted); margin-bottom:20px; }
+  .hero h1{ font-size:clamp(2.5rem, 6vw, 4.8rem); max-width:11ch; line-height:1.04; letter-spacing:-.015em; }
+  .hero h1 span{ display:block; }
+  .hero-intro{ margin-top:24px; max-width:40ch; font-size:clamp(1.05rem, 1.5vw, 1.18rem); color:#cfc8ba; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:36px; }
+  @media (max-width:859px){
+    .hero-photo{ position:relative; right:auto; width:100%; height:auto; aspect-ratio:1/.92; }
+    .hero-photo img{ object-position:50% 0; }
+    .hero-photo::after{ background:linear-gradient(0deg, #000 2%, rgba(0,0,0,.5) 24%, transparent 48%); }
+    .hero .container{ min-height:0; padding-block:0 52px; margin-top:-52px; }
+    .hero h1{ font-size:clamp(2.5rem, 11.5vw, 4rem); }
   }
 
   section{ padding-block:var(--section-y); }
@@ -197,40 +172,47 @@
   .section-head h2{ font-size:clamp(1.8rem, 3.6vw, 2.6rem); }
   .section-head .lede{ margin-top:16px; color:var(--muted); font-size:1.05rem; max-width:52ch; }
 
-  .approach-grid{ display:grid; grid-template-columns:1fr; gap:24px; }
-  .approach-grid .section-head{ margin-bottom:0; }
-  @media (min-width:820px){ .approach-grid{ grid-template-columns:.9fr 1.1fr; gap:56px; align-items:start; } }
-  .approach-body{ max-width:62ch; font-size:clamp(1.05rem, 1.8vw, 1.25rem); line-height:1.65; }
+  .film-frame{ position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
+  .film-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .films{ display:grid; grid-template-columns:1fr; gap:clamp(40px, 6vw, 64px) 32px; }
+  .film h3,.site-card h4{ font-family:var(--serif); font-weight:400; line-height:1.1; margin-bottom:0; margin-top:20px; font-size:clamp(1.4rem, 2.4vw, 1.75rem); }
+  .film p,.site-card p{ margin-top:8px; color:var(--muted); font-size:1rem; max-width:58ch; }
+  .work-role{ display:block; margin-top:6px; font-size:.9rem; color:var(--muted-dim); }
+  @media (min-width:820px){ .films{ grid-template-columns:1fr 1fr; } .film-lead{ grid-column:1/-1; } .film-lead h3{ font-size:2.1rem; } }
 
-  .service-grid{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); }
-  .service-card{ background:var(--bg); padding:clamp(28px, 4vw, 44px); display:flex; flex-direction:column; gap:14px; }
-  .service-card h3{ font-size:1.5rem; font-weight:500; }
-  .service-card p{ color:var(--muted); font-size:1.02rem; max-width:52ch; }
-  @media (min-width:720px){ .service-grid{ grid-template-columns:repeat(2, 1fr); } }
+  .sub-head{ margin-top:clamp(64px, 9vw, 104px); margin-bottom:24px; font-size:clamp(1.5rem, 2.6vw, 1.9rem); }
+  .work-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .work-row{ display:grid; grid-template-columns:1fr; gap:8px 48px; padding:28px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+  .work-row h4{ font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem, 2.8vw, 2.1rem); line-height:1.15; margin:0; }
+  .work-row p{ color:var(--muted); font-size:1rem; max-width:56ch; }
+  .work-go{ display:inline-block; margin-top:12px; font-size:.95rem; color:var(--fg); border-bottom:1px solid var(--line); transition:border-color .15s ease; }
+  .work-row:hover .work-go,.work-row:focus-visible .work-go{ border-color:var(--fg); }
+  @media (min-width:820px){ .work-row{ grid-template-columns:1fr 1.25fr; } }
 
-  .support-head{ margin-top:clamp(48px, 7vw, 72px); margin-bottom:24px; font-size:1.15rem; font-family:var(--serif); }
-  .support-grid{ display:grid; grid-template-columns:1fr; gap:24px; }
-  .support-card{ border-top:1px solid var(--line); padding-top:18px; }
-  .support-card h4{ font-family:var(--sans); font-size:1rem; font-weight:600; margin-bottom:8px; }
-  .support-card p{ color:var(--muted); font-size:.96rem; }
-  @media (min-width:720px){ .support-grid{ grid-template-columns:repeat(2, 1fr); gap:40px; } }
-  .services-closing{ margin-top:36px; color:var(--muted-dim); font-size:.95rem; max-width:60ch; }
+  .sites{ display:grid; grid-template-columns:1fr; gap:40px 32px; }
+  .site-card{ display:block; text-decoration:none; }
+  .site-card img{ display:block; width:100%; height:auto; aspect-ratio:1373/731; border-radius:6px; }
+  .site-card:hover .work-go{ border-color:var(--fg); }
+  @media (min-width:820px){ .sites{ grid-template-columns:1fr 1fr; } }
+  .clients{ margin-top:clamp(56px, 8vw, 88px); font-size:1.05rem; line-height:1.8; color:var(--muted); max-width:72ch; }
+  .clients strong{ font-weight:500; color:var(--fg); }
+  .clients span{ white-space:nowrap; }
 
-  .about-grid{ display:grid; grid-template-columns:1fr; gap:36px; align-items:start; }
-  .about-portrait{ aspect-ratio:4/5; border-radius:12px; border:1px solid var(--line); overflow:hidden; background:linear-gradient(160deg, var(--bg-alt), var(--bg)); }
-  .about-portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .about-copy h2{ font-size:clamp(1.8rem, 3.6vw, 2.4rem); margin-bottom:20px; }
-  .about-copy p{ color:var(--muted); font-size:1.05rem; max-width:56ch; }
-  .about-copy p + p{ margin-top:16px; }
-  .about-note{ margin-top:24px; font-size:.92rem; color:var(--muted-dim); }
-  @media (min-width:780px){ .about-grid{ grid-template-columns:.8fr 1.2fr; gap:56px; } }
+  .service-list{ margin:0; border-top:1px solid var(--line); }
+  .service-row{ display:grid; grid-template-columns:1fr; gap:10px 48px; padding:30px 0; border-bottom:1px solid var(--line); }
+  .service-row h3{ font-size:clamp(1.4rem, 2.4vw, 1.75rem); }
+  .service-row p{ color:var(--muted); font-size:1.05rem; max-width:58ch; }
+  @media (min-width:820px){ .service-row{ grid-template-columns:1fr 1.25fr; } }
+  .services-closing{ margin-top:32px; color:var(--muted); max-width:60ch; }
 
-  .process-list{ display:grid; grid-template-columns:1fr; gap:40px; }
-  .process-step{ display:flex; flex-direction:column; gap:6px; }
-  .process-num{ font-family:var(--serif); font-size:clamp(2.6rem, 5vw, 3.4rem); line-height:1; color:rgba(244,241,234,.16); -webkit-text-stroke:1px rgba(244,241,234,.45); margin-bottom:6px; }
-  .process-step h3{ font-size:1.1rem; font-weight:500; margin-bottom:8px; }
-  .process-step p{ color:var(--muted); font-size:.96rem; max-width:46ch; }
-  @media (min-width:860px){ .process-list{ grid-template-columns:repeat(3, 1fr); gap:40px; } }
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:28px 48px; align-items:start; }
+  .about-grid h2{ font-size:clamp(1.8rem, 3.6vw, 2.6rem); max-width:14ch; }
+  .about-copy p{ color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:60ch; }
+  .about-copy p + p{ margin-top:18px; }
+  .about-copy .about-lead{ color:var(--fg); }
+  .creds{ list-style:none; margin:36px 0 0; padding:0; border-top:1px solid var(--line); max-width:60ch; }
+  .creds li{ padding:12px 0; border-bottom:1px solid var(--line-soft); font-size:.98rem; color:var(--fg); }
+  @media (min-width:820px){ .about-grid{ grid-template-columns:1fr 1.25fr; } }
 
   .contact-band{ text-align:left; }
   .contact-band h2{ font-size:clamp(1.9rem, 4vw, 2.8rem); max-width:20ch; }
@@ -262,9 +244,6 @@
   .footer-links{ display:flex; flex-direction:column; gap:4px; align-items:flex-end; text-align:right; }
   @media (max-width:520px){ .footer-links{ align-items:flex-start; text-align:left; } }
 
-  .hero-proof{ margin-top:44px; padding-top:20px; border-top:1px solid var(--line-soft); max-width:46rem; font-size:.85rem; letter-spacing:.01em; color:var(--muted-dim); }
-  .hero-proof strong{ font-weight:500; color:var(--muted); }
-  .hero-proof span{ white-space:nowrap; }
   .form-note{ font-size:.82rem; color:var(--muted-dim); }
   .form-note a{ color:inherit; border-bottom:1px solid var(--line); text-decoration:none; }
 
@@ -288,18 +267,6 @@
   .form-status a{ color:inherit; }
   .mobile-cta-bar.is-hidden{ display:none; }
 
-  .work-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-  .work-item{ display:grid; grid-template-columns:1fr; gap:6px 40px; padding:26px 0; border-bottom:1px solid var(--line-soft); }
-  .work-kind{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-dim); padding-top:6px; }
-  .work-item h3{ font-size:clamp(1.35rem, 2.4vw, 1.7rem); }
-  .work-item p{ color:var(--muted); font-size:.98rem; max-width:58ch; margin-top:8px; }
-  .work-role{ display:block; margin-top:8px; font-size:.86rem; color:var(--muted-dim); }
-  @media (min-width:820px){ .work-item{ grid-template-columns:200px 1fr; } }
-  .clients{ margin-top:clamp(40px, 6vw, 56px); font-size:.92rem; color:var(--muted-dim); max-width:70ch; }
-  .clients strong{ font-weight:500; color:var(--muted); }
-  .clients span{ white-space:nowrap; }
-  .work-link{ display:inline-block; margin-top:10px; font-size:.86rem; color:var(--fg); text-decoration:none; border-bottom:1px solid var(--line); }
-  .work-link:hover,.work-link:focus-visible{ border-color:var(--fg); }
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -307,8 +274,6 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="grain-overlay" aria-hidden="true"></div>
-<div class="vignette-overlay" aria-hidden="true"></div>
 <a class="skip-link" href="#efni">Fara í efni</a>
 
 <header class="site-header">
@@ -321,7 +286,6 @@
       <a href="#verkefni">Verkefni</a>
       <a href="#thjonusta">Þjónusta</a>
       <a href="#um-mig">Um mig</a>
-      <a href="#samband">Hafa samband</a>
     </nav>
     <div class="nav-actions">
       <a class="lang-switch" href="/en.html" hreflang="en">EN</a>
@@ -335,7 +299,6 @@
     <a href="#verkefni">Verkefni</a>
     <a href="#thjonusta">Þjónusta</a>
     <a href="#um-mig">Um mig</a>
-    <a href="#samband">Hafa samband</a>
     <div class="nav-mobile-actions">
       <a class="btn btn-primary" href="#samband">Ræðum saman</a>
     </div>
@@ -345,103 +308,79 @@
 <main id="efni">
 
   <section class="hero">
-    <div class="hero-deco" aria-hidden="true">
-      <div class="hero-light"></div>
-      <div class="hero-light-beam"></div>
-      <div class="hero-light-low"></div>
-      <span class="hero-frame-corner f-tl"></span>
-      <span class="hero-frame-corner f-br"></span>
-      <span class="frame-tick"></span>
-    </div>
+    <div class="hero-photo"><img src="/hero-1440.webp" srcset="/hero-800.webp 800w, /hero-1440.webp 1440w" sizes="(max-width:859px) 100vw, 820px" width="1440" height="1440" alt="Stefán Drengsson" fetchpriority="high"></div>
     <div class="container">
-      <p class="eyebrow">Myndbandagerð og ljósmyndun</p>
-      <h1>Raunverulegt fólk. Sannar sögur.</h1>
-      <p class="hero-intro">Ég heiti Stefán Drengsson og er kvikmyndagerðarmaður og ljósmyndari. Ég hjálpa fyrirtækjum að sýna hver þau eru með því að fanga fólkið, vinnuna og augnablikin sem einkenna þau.</p>
+      <p class="eyebrow">Myndbönd, ljósmyndun, vefir og markaðsefni</p>
+      <h1><span>Raunverulegt fólk.</span> <span>Sannar sögur.</span></h1>
+      <p class="hero-intro">Ég heiti Stefán Drengsson. Ég finn söguna í því sem þið gerið og fylgi henni alla leið: skrifa, mynda, klippi og kem henni á skjáinn.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#samband">Ræðum saman</a>
-        <a class="btn btn-outline" href="#thjonusta">Það sem ég geri</a>
-      </div>
-      <p class="hero-proof"><strong>Reynsla:</strong> <span>Kveikur á RÚV</span> · <span>Alvotech</span> · <span>Blaðamannaverðlaunin 2019</span> · <span>Meðhöfundur bókarinnar <em>Ekkert að fela</em></span></p>
-    </div>
-  </section>
-
-  <section class="section-border-top">
-    <div class="container approach-grid">
-      <div class="section-head">
-        <h2>Sagan er í því sem þið gerið.</h2>
-      </div>
-      <div>
-        <p class="approach-body">Gervigreind getur búið til mynd. Ég hef áhuga á því sem gerist þegar maður mætir á staðinn: samtalinu, handverkinu og óvæntu augnablikunum. Ég hitti fólkið, spyr spurninga og fanga það sem gerir fyrirtækið þitt að því sem það er.</p>
-        <p class="approach-body" style="margin-top:16px;">Úr því verða myndbönd og ljósmyndir sem byggja á raunverulegri reynslu og segja sögu sem fólk getur skilið og tengt við.</p>
+        <a class="btn btn-outline" href="#verkefni">Sjá verkefni</a>
       </div>
     </div>
   </section>
 
-  <section id="verkefni" class="section-border-top">
+  <section id="verkefni">
     <div class="container">
       <div class="section-head">
         <h2>Valin verkefni</h2>
-        <p class="lede">Rúm tuttugu ár í sjónvarpi, heimildarmyndum og miðlun fyrir fyrirtæki. Hér er brot af því.</p>
+        <p class="lede">Rúm tuttugu ár í sjónvarpi, heimildarmyndum og miðlun fyrir fyrirtæki.</p>
       </div>
+      <div class="films">
+        <article class="film film-lead">
+          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/y1V-9qadP1U?rel=0&amp;hl=is" title="Við erum KR, tónlistarmyndband" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Við erum KR (Öll sem eitt)</h3>
+          <p>Tónlistarmyndband við stuðningsmannalag KR eftir Bubba Morthens, flutt af honum og Selmu Björnsdóttur. Unnið fyrir Alvotech 2022.<span class="work-role">Framleiðsla, myndataka og klipping</span></p>
+        </article>
+        <article class="film">
+          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/GMrCjQ1HRIU?rel=0&amp;hl=is" title="Halla Har – brautryðjandi, stikla" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Halla Har – brautryðjandi</h3>
+          <p>Stikla úr heimildarmynd um listakonuna Höllu Har, sem var sýnd meðal annars í Bíó Paradís.<span class="work-role">Myndataka, klipping og eftirvinnsla</span></p>
+        </article>
+        <article class="film">
+          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/Jb2IxfaFluo?rel=0&amp;hl=is" title="Team Spark, heimildarmynd" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Team Spark</h3>
+          <p>Heimildarmynd um verkfræðinema Háskóla Íslands í Formula Student-keppninni á Silverstone. Sýnd á RÚV 2015.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
+        </article>
+      </div>
+
+      <h3 class="sub-head">Sjónvarp og auglýsingar</h3>
       <ul class="work-list">
-        <li class="work-item">
-          <span class="work-kind">Sjónvarpsauglýsing</span>
-          <div>
-            <h3>Alvotech með Anítu Briem</h3>
-            <p>Tveggja mínútna auglýsing sem sýnd var rétt fyrir Áramótaskaupið 2025.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
-            <a class="work-link" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener">Horfa á Facebook ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Sjónvarpsþættir</span>
-          <div>
-            <h3>Náttúran kallar</h3>
-            <p>Heimildarþættir með Láru Ómarsdóttur, sýndir á RÚV sumarið 2026.<span class="work-role">Myndataka, klipping og öll eftirvinnsla</span></p>
-            <a class="work-link" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener">Horfa á RÚV ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Tónlistarmyndband</span>
-          <div>
-            <h3>Við erum KR (Öll sem eitt)</h3>
-            <p>Stuðningsmannalag KR eftir Bubba Morthens, flutt af honum og Selmu Björnsdóttur. Unnið fyrir Alvotech 2022.<span class="work-role">Framleiðsla, myndataka og klipping</span></p>
-            <a class="work-link" href="https://www.youtube.com/watch?v=y1V-9qadP1U" target="_blank" rel="noopener">Horfa á YouTube ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Fréttaskýring · Kveikur</span>
-          <div>
-            <h3>Samherjaskjölin</h3>
-            <p>Tvöfaldur þáttur Kveiks um starfsemi Samherja í Namibíu, unninn í samstarfi við Al Jazeera Investigates og Stundina. Hlaut Blaðamannaverðlaunin 2019.<span class="work-role">Rannsóknarvinna, framleiðsla, myndataka og klipping</span></p>
-            <a class="work-link" href="https://www.ruv.is/sjonvarp/spila/kveikur/27726/88d9nh" target="_blank" rel="noopener">Horfa á RÚV ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Heimildarmynd</span>
-          <div>
-            <h3>Halla Har – brautryðjandi</h3>
-            <p>Heimildarmynd um listakonuna Höllu Har, sýnd meðal annars í Bíó Paradís.<span class="work-role">Myndataka, klipping og eftirvinnsla</span></p>
-            <a class="work-link" href="https://www.youtube.com/watch?v=GMrCjQ1HRIU" target="_blank" rel="noopener">Horfa á stiklu ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Heimildarmynd · RÚV</span>
-          <div>
-            <h3>Team Spark</h3>
-            <p>Verkfræðinemar Háskóla Íslands í Formula Student-keppninni á Silverstone. Sýnd á RÚV 2015.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
-            <a class="work-link" href="https://www.youtube.com/watch?v=Jb2IxfaFluo" target="_blank" rel="noopener">Horfa á YouTube ↗</a>
-          </div>
-        </li>
-        <li class="work-item">
-          <span class="work-kind">Sjónvarpssería</span>
-          <div>
-            <h3>Ævintýraboxið</h3>
-            <p>Tíu þátta sería um útiveru og hreyfingu, sýnd á ÍNN.<span class="work-role">Framleiðsla, myndataka, klipping og markaðsmál</span></p>
-            <a class="work-link" href="https://www.facebook.com/reel/476888183114" target="_blank" rel="noopener">Horfa á kynningu ↗</a>
-          </div>
-        </li>
+        <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/kveikur/27726/88d9nh" target="_blank" rel="noopener">
+          <h4>Samherjaskjölin</h4>
+          <div><p>Tvöfaldur þáttur Kveiks um starfsemi Samherja í Namibíu, unninn í samstarfi við Al Jazeera Investigates og Stundina. Hlaut Blaðamannaverðlaunin 2019.<span class="work-role">Rannsóknarvinna, framleiðsla, myndataka og klipping</span></p><span class="work-go">Horfa á RÚV ↗</span></div>
+        </a></li>
+        <li><a class="work-row" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener">
+          <h4>Alvotech með Anítu Briem</h4>
+          <div><p>Tveggja mínútna sjónvarpsauglýsing sem sýnd var rétt fyrir Áramótaskaupið 2025.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p><span class="work-go">Horfa á Facebook ↗</span></div>
+        </a></li>
+        <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener">
+          <h4>Náttúran kallar</h4>
+          <div><p>Heimildarþættir með Láru Ómarsdóttur, sýndir á RÚV 2026.<span class="work-role">Myndataka, klipping og öll eftirvinnsla</span></p><span class="work-go">Horfa á RÚV ↗</span></div>
+        </a></li>
+        <li><a class="work-row" href="https://www.facebook.com/reel/476888183114" target="_blank" rel="noopener">
+          <h4>Ævintýraboxið</h4>
+          <div><p>Tíu þátta sería um útiveru og hreyfingu, sýnd á ÍNN.<span class="work-role">Framleiðsla, myndataka, klipping og markaðsmál</span></p><span class="work-go">Horfa á kynningu ↗</span></div>
+        </a></li>
       </ul>
-      <p class="clients"><strong>Meðal verkkaupa:</strong> <span>Alvotech</span> · <span>Landsvirkjun</span> · <span>RÚV</span> · <span>Háskóli Íslands</span> · <span>Íslenskt lamb</span> · <span>Reebok Fitness</span> · <span>Ferðaþjónusta bænda</span></p>
+
+      <h3 class="sub-head">Vefir</h3>
+      <div class="sites">
+        <a class="site-card" href="https://www.hjartaheimar.is/" target="_blank" rel="noopener">
+          <img src="/vefur-hjartaheimar.webp" width="1373" height="731" alt="Forsíða hjartaheimar.is" loading="lazy">
+          <h4>Hjartaheimar</h4>
+          <p>Vefur fyrir jóga, vatnsmeðferð og heilun, á íslensku og ensku. Gestir bóka tíma beint af forsíðunni.</p>
+          <span class="work-go">Skoða hjartaheimar.is ↗</span>
+        </a>
+        <a class="site-card" href="https://www.harlausnir.is/" target="_blank" rel="noopener">
+          <img src="/vefur-harlausnir.webp" width="1373" height="731" alt="Forsíða harlausnir.is" loading="lazy">
+          <h4>Rakarastofan Hárlausnir</h4>
+          <p>Vefur fyrir rakarastofu í Reykjavík, á íslensku og ensku. Bókunin er það fyrsta sem mætir manni.</p>
+          <span class="work-go">Skoða harlausnir.is ↗</span>
+        </a>
+      </div>
+
+      <p class="clients"><strong>Meðal verkkaupa:</strong> <span>Alvotech</span>, <span>Landsvirkjun</span>, <span>RÚV</span>, <span>Háskóli Íslands</span>, <span>Íslenskt lamb</span>, <span>Reebok Fitness</span>, <span>Ferðaþjónusta bænda</span></p>
     </div>
   </section>
 
@@ -449,74 +388,44 @@
     <div class="container">
       <div class="section-head">
         <h2>Hvað getum við skapað saman?</h2>
+        <p class="lede">Gervigreind getur búið til mynd. Ég hef áhuga á því sem gerist þegar maður mætir á staðinn: samtalinu, handverkinu og óvæntu augnablikunum.</p>
       </div>
-
-      <div class="service-grid">
-        <div class="service-card">
+      <div class="service-list">
+        <div class="service-row">
           <h3>Myndbandagerð</h3>
           <p>Myndbönd sem færa fólk nær fyrirtækinu þínu. Viðtöl, kynningarmyndir, sögur viðskiptavina og stutt myndskeið fyrir vef og samfélagsmiðla. Ég þróa hugmyndina, tek upp og klippi með það að leiðarljósi hvað þú vilt að fólk skilji og upplifi.</p>
         </div>
-        <div class="service-card">
+        <div class="service-row">
           <h3>Ljósmyndun</h3>
           <p>Fólk, staðir og vinna, með auga fyrir augnablikunum sem skipta máli. Mannamyndir og ljósmyndir úr daglegu starfi fyrir vef, kynningarefni og samfélagsmiðla. Ljósmyndun er í boði sem sjálfstætt verkefni eða samhliða myndbandagerð.</p>
         </div>
-      </div>
-
-      <h3 class="support-head">Látum þetta vinna saman</h3>
-      <div class="support-grid">
-        <div class="support-card">
-          <h4>Vefsíður</h4>
+        <div class="service-row">
+          <h3>Vefsíður</h3>
           <p>Skýrar og vandaðar vefsíður sem kynna fyrirtækið þitt, gefa efninu gott rými og auðvelda fólki að taka næsta skref.</p>
         </div>
-        <div class="support-card">
-          <h4>Markaðsefni og samfélagsmiðlar</h4>
+        <div class="service-row">
+          <h3>Markaðsefni og samfélagsmiðlar</h3>
           <p>Aðstoð við skilaboðin, efnið og miðlunina. Hugmyndavinna, textagerð, stutt myndskeið, ljósmyndir og færslur sem henta þínum miðlum.</p>
         </div>
       </div>
-
       <p class="services-closing">Við getum unnið að einu verkefni eða skipulagt reglulega efnisgerð. Vefsíðugerð og aðstoð við markaðsefni eru einnig í boði sem sjálfstæð verkefni.</p>
     </div>
   </section>
 
   <section id="um-mig" class="section-border-top">
     <div class="container about-grid">
-      <div class="portrait-frame">
-        <div class="about-portrait">
-          <img src="/portrait.jpg" alt="Mynd af Stefáni Drengssyni" loading="lazy" />
-        </div>
-      </div>
+      <h2>Þú vinnur beint með mér.</h2>
       <div class="about-copy">
-        <h2>Ég heiti Stefán Drengsson.</h2>
-        <p>Ég er kvikmyndagerðarmaður, ljósmyndari og blaðamaður í Reykjavík. Bakgrunnur minn er í rannsóknarblaðamennsku, heimildagerð og miðlun fyrir fyrirtæki.</p>
+        <p class="about-lead">Ég er kvikmyndagerðarmaður, ljósmyndari og blaðamaður í Reykjavík. Bakgrunnur minn er í rannsóknarblaðamennsku, heimildagerð og miðlun fyrir fyrirtæki.</p>
         <p>Ég starfaði við rannsóknarþáttinn Kveik á RÚV, meðal annars við umfjöllunina um Samherjaskjölin, og er einn höfunda bókarinnar <em>Ekkert að fela</em>. Síðar sá ég um myndbandagerð og stafrænt efni hjá Alvotech. Sú reynsla hefur kennt mér að finna söguna, spyrja réttu spurninganna og gera flókin viðfangsefni skiljanleg.</p>
         <p>Það sem heillar mig mest er að kynnast fólki og uppgötva hvað skiptir það máli. Sú forvitni fylgir mér í hvert verkefni, hvort sem það er myndband, ljósmynd eða vefsíða sem á að sýna hver þú ert.</p>
-        <p>Þú vinnur beint með mér, frá fyrsta samtali til lokaafurðar.</p>
-        <p class="about-note">Blaðamannaverðlaunin 2019 og Edduverðlaun með Kveik · BA í kvikmynda- og fjölmiðlafræði · MA í blaðamennsku</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt section-border-top">
-    <div class="container">
-      <div class="section-head">
-        <h2>Frá fyrsta samtali að tilbúnu efni</h2>
-      </div>
-      <div class="process-list">
-        <div class="process-step">
-          <span class="process-num" aria-hidden="true">01</span>
-          <h3>Finnum kjarnann.</h3>
-          <p>Við ræðum hvað þú vilt segja, til hverra þú vilt ná og hvar efnið á að birtast.</p>
-        </div>
-        <div class="process-step">
-          <span class="process-num" aria-hidden="true">02</span>
-          <h3>Búum til efnið.</h3>
-          <p>Ég skipulegg og vinn myndbandið, ljósmyndirnar eða vefsíðuna út frá því markmiði.</p>
-        </div>
-        <div class="process-step">
-          <span class="process-num" aria-hidden="true">03</span>
-          <h3>Gerum það tilbúið til notkunar.</h3>
-          <p>Við förum yfir afraksturinn og undirbúum þær útgáfur sem samið var um fyrir þína miðla.</p>
-        </div>
+        <ul class="creds">
+          <li>Blaðamannaverðlaunin 2019</li>
+          <li>Edduverðlaun með Kveik</li>
+          <li>Meðhöfundur bókarinnar <em>Ekkert að fela</em></li>
+          <li>MA í blaðamennsku</li>
+          <li>BA í kvikmynda- og fjölmiðlafræði</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -525,9 +434,6 @@
     <div class="container contact-band contact-grid">
       <div>
         <h2>Hvað viltu sýna?</h2>
-        <svg class="trace-accent" viewBox="0 0 130 46" aria-hidden="true" focusable="false">
-          <path d="M9,32 C6,17 22,8 35,14 C48,20 44,35 29,33 C18,31.5 18,23 29,20.5 C44,17 63,23 82,18 C99,13.5 112,15 124,9" fill="none" stroke="#d8d2c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
         <p>Segðu mér aðeins frá fyrirtækinu þínu og því sem þú hefur í huga. Hvort sem þig vantar myndband, ljósmyndir, vefsíðu eða aðstoð við að tengja þetta saman, byrjum við á samtali.</p>
         <p class="contact-alt">Eða sendu mér póst beint á <a class="contact-email" href="mailto:stefan@drengsson.is">stefan@drengsson.is</a></p>
       </div>
@@ -620,11 +526,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 (function(){
   var bar = document.querySelector('.mobile-cta-bar');
-  var target = document.querySelector('.contact-band');
-  if(!bar || !target || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ bar.classList.toggle('is-hidden', en.isIntersecting); });
-  }, { rootMargin: '0px 0px -10% 0px' }).observe(target);
+  var targets = document.querySelectorAll('.hero-actions, .contact-band');
+  if(!bar || !targets.length || !('IntersectionObserver' in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+    bar.classList.toggle('is-hidden', seen.size > 0);
+  });
+  targets.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
