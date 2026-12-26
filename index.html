@@ -115,6 +115,11 @@
   :focus-visible{ outline:2px solid var(--fg); outline-offset:3px; border-radius:2px; }
 
   .site-header{ position:sticky; top:0; z-index:50; background:rgba(11,11,10,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft); }
+  .site-header{ position:fixed; left:0; right:0; transition:background-color .25s ease, border-color .25s ease; }
+  .site-header.is-top:not(:has(.nav-mobile.is-open)){ background:transparent; border-color:transparent; backdrop-filter:none; }
+  .site-header.is-top .nav-desktop a{ color:var(--fg); }
+  .site-header.is-top .lang-switch,.site-header.is-top .btn-outline,.site-header.is-top .nav-toggle{ color:var(--fg); border-color:rgba(244,241,234,.5); }
+  section[id]{ scroll-margin-top:64px; }
   .site-header .container{ display:flex; align-items:center; justify-content:space-between; padding-block:16px; }
   .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--fg); }
   .brand-mark{ position:relative; width:30px; height:30px; flex:none; }
@@ -147,23 +152,27 @@
   @media (max-width:859px){ .site-header .nav-actions .btn-outline{ display:none; } }
   @media (min-width:860px){ .nav-desktop{ display:flex; } .nav-toggle{ display:none; } .nav-mobile{ display:none !important; } }
 
-  .hero{ position:relative; overflow:hidden; overflow:clip; padding:0; background:#000; }
-  .hero .container{ position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; min-height:min(86vh, 820px); padding-block:72px; }
-  .hero-photo{ position:absolute; top:0; right:max(0px, calc(50% - 720px)); height:100%; aspect-ratio:1; }
-  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; }
-  .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 30%, transparent 48%), linear-gradient(0deg, #000 0%, transparent 22%); }
-  .eyebrow{ font-size:.95rem; color:var(--muted); margin-bottom:20px; }
-  .hero h1{ font-size:clamp(2.5rem, 6vw, 4.8rem); max-width:11ch; line-height:1.04; letter-spacing:-.015em; }
+  .hero{ position:relative; overflow:hidden; overflow:clip; padding:0; background:#000; height:100vh; height:100svh; min-height:560px; max-height:1100px; display:flex; align-items:flex-end; }
+  .hero-frames,.hero-frames img{ position:absolute; inset:0; width:100%; height:100%; }
+  .hero-frames img{ object-fit:cover; opacity:0; }
+  @media (max-width:859px){ .hero-frames img{ object-position:var(--x) 50%; } }
+  .hero-frames img.is-on{ opacity:1; animation:push 5s linear both; }
+  .hero-frames.is-paused img.is-on{ animation-play-state:paused; }
+  @keyframes push{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
+  .hero-frames::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.5) 38%, rgba(0,0,0,.08) 68%, rgba(0,0,0,.42) 100%); }
+  .hero .container{ position:relative; z-index:1; width:100%; padding-bottom:clamp(40px, 7vh, 76px); }
+  .hero h1{ font-size:clamp(2.2rem, 10.2vw, 7.6rem); line-height:.98; letter-spacing:-.025em; }
   .hero h1 span{ display:block; }
-  .hero-intro{ margin-top:24px; max-width:40ch; font-size:clamp(1.05rem, 1.5vw, 1.18rem); color:#cfc8ba; }
-  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:36px; }
-  @media (max-width:859px){
-    .hero-photo{ position:relative; right:auto; width:100%; height:auto; aspect-ratio:1/.92; }
-    .hero-photo img{ object-position:50% 0; }
-    .hero-photo::after{ background:linear-gradient(0deg, #000 2%, rgba(0,0,0,.5) 24%, transparent 48%); }
-    .hero .container{ min-height:0; padding-block:0 52px; margin-top:-52px; }
-    .hero h1{ font-size:clamp(2.5rem, 11.5vw, 4rem); }
-  }
+  .hero-row{ display:grid; grid-template-columns:1fr; gap:28px; margin-top:clamp(20px, 3vh, 32px); }
+  .hero-intro{ max-width:44ch; font-size:clamp(1.02rem, 1.4vw, 1.2rem); color:#ece7dc; text-wrap:pretty; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; }
+  .hero .btn-outline{ border-color:rgba(244,241,234,.55); }
+  .hero-meta{ display:flex; align-items:center; gap:12px; margin-top:26px; font-size:.88rem; color:#cfc8ba; }
+  .hero-pause{ display:grid; place-items:center; width:44px; height:44px; margin-left:-12px; padding:0; background:none; border:0; border-radius:50%; color:var(--fg); cursor:pointer; }
+  .hero-pause svg{ width:18px; height:18px; fill:currentColor; }
+  .hero-pause .i-play,.hero-pause[aria-pressed=true] .i-pause{ display:none; }
+  .hero-pause[aria-pressed=true] .i-play{ display:block; }
+  @media (min-width:860px){ .hero-row{ grid-template-columns:1fr auto; align-items:end; gap:48px; } }
 
   section{ padding-block:var(--section-y); }
   section.alt{ background:var(--bg-alt); }
@@ -175,51 +184,79 @@
   .film-frame{ position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
   .film-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
   .film-poster{ position:absolute; inset:0; display:block; }
-  .film-poster img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .film-poster span{ position:absolute; left:24px; bottom:24px; width:84px; height:84px; border-radius:50%; background:rgba(0,0,0,.6); display:grid; place-items:center; transition:background-color .15s ease; }
-  .film-poster:hover span,.film-poster:focus-visible span{ background:#000; }
-  .film-poster svg{ width:30px; height:30px; margin-left:5px; fill:var(--fg); }
-  @media (max-width:640px){ .film-poster span{ left:14px; bottom:14px; width:56px; height:56px; } .film-poster svg{ width:24px; height:24px; } }
-  .films{ display:grid; grid-template-columns:1fr; gap:clamp(40px, 6vw, 64px) 32px; }
-  .film h3,.site-card h4{ font-family:var(--serif); font-weight:400; line-height:1.1; margin-bottom:0; margin-top:20px; font-size:clamp(1.4rem, 2.4vw, 1.75rem); }
-  .film p,.site-card p{ margin-top:8px; color:var(--muted); font-size:1rem; max-width:58ch; }
+  .film-poster img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .film-poster:hover img{ transform:scale(1.03); }
+  .film-poster span{ position:absolute; left:20px; bottom:20px; width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,.66); display:grid; place-items:center; transition:background-color .15s ease, color .15s ease; color:var(--fg); }
+  .film-poster:hover span,.film-poster:focus-visible span{ background:var(--fg); color:#000; }
+  .film-poster svg{ width:24px; height:24px; margin-left:4px; fill:currentColor; }
+  /* The viewfinder corners from the logo close in on whatever you point at */
+  .film-poster::before,.film-poster::after{ content:""; position:absolute; z-index:1; width:30px; height:30px; border:solid var(--fg); opacity:0; transition:opacity .2s ease, transform .3s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+  .film-poster::before{ top:20px; right:20px; border-width:2px 2px 0 0; transform:translate(12px,-12px); }
+  .film-poster::after{ bottom:20px; right:20px; border-width:0 2px 2px 0; transform:translate(12px,12px); }
+  .film-poster:hover::before,.film-poster:hover::after,.film-poster:focus-visible::before,.film-poster:focus-visible::after{ opacity:1; transform:none; }
+  .film-lead .film-poster span{ width:84px; height:84px; } .film-lead .film-poster svg{ width:30px; height:30px; }
+  @media (max-width:640px){ .film-poster span,.film-lead .film-poster span{ width:56px; height:56px; left:14px; bottom:14px; } }
+  .films{ display:grid; grid-template-columns:1fr; gap:clamp(44px, 6vw, 76px) 32px; }
+  .film h3,.site-card h4{ font-family:var(--serif); font-weight:400; line-height:1.1; margin:20px 0 0; font-size:clamp(1.5rem, 2.6vw, 2rem); }
+  .film p,.site-card p{ margin-top:10px; color:var(--muted); font-size:1rem; max-width:54ch; text-wrap:pretty; }
   .work-role{ display:block; margin-top:6px; font-size:.9rem; color:var(--muted-dim); }
-  @media (min-width:820px){ .films{ grid-template-columns:repeat(3, 1fr); } .film:not(.film-lead) h3{ font-size:1.4rem; } .film-lead{ grid-column:1/-1; } .film-lead h3{ font-size:2.1rem; } }
-
-  .sub-head{ margin-top:clamp(64px, 9vw, 104px); margin-bottom:24px; font-size:clamp(1.5rem, 2.6vw, 1.9rem); }
-  .work-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-  .work-row{ display:grid; grid-template-columns:1fr; gap:8px 48px; padding:28px 0; border-bottom:1px solid var(--line); text-decoration:none; }
-  .work-row h4{ font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem, 2.8vw, 2.1rem); line-height:1.15; margin:0; }
-  .work-row p{ color:var(--muted); font-size:1rem; max-width:56ch; }
+  @media (min-width:820px){ .films{ grid-template-columns:1fr 1fr; } .film-lead{ grid-column:1/-1; } .film-lead h3{ font-size:clamp(2.2rem, 4vw, 3.2rem); } .film-lead p{ max-width:72ch; } }
   .work-go{ display:inline-block; text-decoration:none; margin-top:12px; font-size:.95rem; color:var(--fg); border-bottom:1px solid var(--line); transition:border-color .15s ease; }
-  .work-row:hover .work-go,.work-row:focus-visible .work-go,a.work-go:hover{ border-color:var(--fg); }
-  @media (min-width:820px){ .work-row{ grid-template-columns:1fr 1.25fr; } }
+  a.work-go:hover,a:hover .work-go,a:focus-visible .work-go{ border-color:var(--fg); }
 
-  .sites{ display:grid; grid-template-columns:1fr; gap:40px 32px; }
+  .headline-work{ display:block; text-decoration:none; margin-top:clamp(84px, 12vw, 168px); }
+  .headline-work h3{ font-size:clamp(2.5rem, 11.4vw, 8.6rem); line-height:.95; letter-spacing:-.035em; margin-left:-.04em; }
+  .headline-work div{ display:grid; grid-template-columns:1fr; gap:20px 48px; margin-top:clamp(20px, 3vw, 36px); }
+  .headline-work .award{ font-family:var(--serif); font-size:clamp(1.35rem, 2.4vw, 1.9rem); line-height:1.2; }
+  .headline-work p{ color:var(--muted); font-size:1.05rem; max-width:56ch; text-wrap:pretty; }
+  @media (min-width:820px){ .headline-work div{ grid-template-columns:1fr 1.25fr; } }
+
+  .sub-head{ margin-top:clamp(84px, 12vw, 152px); margin-bottom:28px; font-size:clamp(1.8rem, 3.6vw, 2.6rem); }
+  .sites{ display:grid; grid-template-columns:1fr; gap:44px 32px; }
   .site-card{ display:block; text-decoration:none; }
-  .site-card img{ display:block; width:100%; height:auto; aspect-ratio:1373/731; border-radius:6px; }
-  .site-card:hover .work-go{ border-color:var(--fg); }
+  .site-card img{ display:block; width:100%; height:auto; aspect-ratio:1373/731; object-fit:cover; object-position:50% 0; }
   @media (min-width:820px){ .sites{ grid-template-columns:1fr 1fr; } }
-  .clients{ margin-top:clamp(56px, 8vw, 88px); font-size:1.05rem; line-height:1.8; color:var(--muted); max-width:72ch; }
-  .clients strong{ font-weight:500; color:var(--fg); }
+  .clients{ margin-top:clamp(72px, 10vw, 128px); font-family:var(--serif); font-size:clamp(1.45rem, 3vw, 2.3rem); line-height:1.35; max-width:32ch; }
+  .clients strong{ display:block; margin-bottom:10px; font-family:var(--sans); font-size:1rem; font-weight:400; color:var(--muted); }
   .clients span{ white-space:nowrap; }
 
-  .service-list{ margin:0; border-top:1px solid var(--line); }
-  .service-row{ display:grid; grid-template-columns:1fr; gap:10px 48px; padding:30px 0; border-bottom:1px solid var(--line); }
-  .service-row h3{ font-size:clamp(1.4rem, 2.4vw, 1.75rem); }
-  .service-row p{ color:var(--muted); font-size:1.05rem; max-width:58ch; }
-  @media (min-width:820px){ .service-row{ grid-template-columns:1fr 1.25fr; } }
-  .services-closing{ margin-top:32px; color:var(--muted); max-width:60ch; }
+  .onsite{ position:relative; padding:0; background:#000; overflow:hidden; overflow:clip; }
+  .onsite img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:30% 0; }
+  .onsite .container{ padding-block:32px 72px; }
+  .onsite h2{ font-size:clamp(2.1rem, 8.6vw, 2.9rem); line-height:1.04; letter-spacing:-.02em; }
+  .onsite h2 span{ display:block; text-wrap:balance; }
+  .onsite h2 span + span{ margin-top:.22em; }
+  .onsite p{ margin-top:20px; max-width:36ch; font-size:1.08rem; color:#d9d3c6; text-wrap:pretty; }
+  @media (min-width:860px){
+    .onsite{ min-height:min(92vh, 860px); display:flex; align-items:center; }
+    .onsite picture::after{ content:""; position:absolute; inset:0; background:linear-gradient(270deg, rgba(0,0,0,.93) 0%, rgba(0,0,0,.84) 34%, rgba(0,0,0,.18) 62%, rgba(0,0,0,0) 100%); }
+    .onsite img{ position:absolute; inset:0; height:100%; aspect-ratio:auto; object-position:50% 12%; }
+    .onsite .container{ position:relative; width:100%; padding-block:72px; }
+    .onsite .container > div{ margin-left:58%; }
+    .onsite h2{ font-size:clamp(2.6rem, 4.5vw, 4.2rem); }
+  }
 
-  .about-grid{ display:grid; grid-template-columns:1fr; gap:28px 48px; align-items:start; }
-  .about-grid h2{ font-size:clamp(1.8rem, 3.6vw, 2.6rem); max-width:14ch; }
-  .about-copy p{ color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:60ch; }
+  section.paper{ background:#f1ede4; color:#15130f; }
+  .paper .section-head h2{ font-size:clamp(2.1rem, 5.4vw, 4rem); letter-spacing:-.02em; }
+  .service-list{ display:grid; grid-template-columns:1fr; gap:44px 64px; }
+  .service-row h3{ font-size:clamp(1.6rem, 2.8vw, 2.2rem); }
+  .service-row p{ margin-top:12px; color:#4b463c; font-size:1.05rem; max-width:52ch; text-wrap:pretty; }
+  @media (min-width:820px){ .service-list{ grid-template-columns:1fr 1fr; gap:64px; } }
+  .services-closing{ margin-top:clamp(48px, 6vw, 72px); color:#4b463c; max-width:60ch; }
+
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:36px 72px; align-items:center; }
+  .about-photo{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 0; }
+  .about-copy h2{ font-size:clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing:-.02em; margin-bottom:26px; text-wrap:balance; }
+  .about-copy p{ color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:58ch; text-wrap:pretty; }
   .about-copy p + p{ margin-top:18px; }
   .about-copy .about-lead{ color:var(--fg); }
-  .creds{ list-style:none; margin:36px 0 0; padding:0; border-top:1px solid var(--line); max-width:60ch; }
-  .creds li{ padding:12px 0; border-bottom:1px solid var(--line-soft); font-size:.98rem; color:var(--fg); }
-  @media (min-width:820px){ .about-grid{ grid-template-columns:1fr 1.25fr; } }
+  .creds{ list-style:none; margin:32px 0 0; padding:0; color:var(--fg); }
+  .creds li{ padding:5px 0; }
+  @media (min-width:900px){ .about-grid{ grid-template-columns:1fr 1.05fr; } }
 
+  .more-work{ margin-top:clamp(64px, 8vw, 104px); }
+  @media (min-width:820px){ .more-work .film{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1.25fr; gap:0 48px; } .more-work .film h3,.more-work .film p{ margin-top:0; } }
+  .headline-work .hw{ display:block; margin:0; }
   .contact-band{ text-align:left; }
   .contact-band h2{ font-size:clamp(1.9rem, 4vw, 2.8rem); max-width:20ch; }
   .contact-band p{ margin-top:18px; color:var(--muted); font-size:1.08rem; max-width:52ch; }
@@ -314,15 +351,23 @@
 <main id="efni">
 
   <section class="hero">
-    <div class="hero-photo"><img src="/hero-1440.webp" srcset="/hero-800.webp 800w, /hero-1440.webp 1440w" sizes="(max-width:859px) 100vw, 820px" width="1440" height="1440" alt="Stefán Drengsson" fetchpriority="high"></div>
+    <div class="hero-frames" aria-hidden="true">
+      <img class=is-on src="/rammi-1.webp" srcset="/rammi-1-m.webp 900w, /rammi-1.webp 1612w" sizes="100vw" width="1612" height="907" style="--x:48%" alt="" fetchpriority=high>
+      <img data-src="/rammi-2.webp" data-srcset="/rammi-2-m.webp 900w, /rammi-2.webp 1612w" sizes="100vw" width="1612" height="907" style="--x:64%" alt="">
+      <img data-src="/rammi-3.webp" data-srcset="/rammi-3-m.webp 900w, /rammi-3.webp 1612w" sizes="100vw" width="1612" height="907" style="--x:72%" alt="">
+      <img data-src="/rammi-4.webp" data-srcset="/rammi-4-m.webp 900w, /rammi-4.webp 1612w" sizes="100vw" width="1612" height="907" style="--x:20%" alt="">
+      <img data-src="/rammi-5.webp" data-srcset="/rammi-5-m.webp 900w, /rammi-5.webp 1612w" sizes="100vw" width="1612" height="907" style="--x:36%" alt="">
+    </div>
     <div class="container">
-      <p class="eyebrow">Myndbönd, ljósmyndun, vefir og markaðsefni</p>
       <h1><span>Raunverulegt fólk.</span> <span>Sannar sögur.</span></h1>
-      <p class="hero-intro">Ég heiti Stefán Drengsson. Ég finn söguna í því sem þið gerið og fylgi henni alla leið: skrifa, mynda, klippi og kem henni á skjáinn.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#samband">Ræðum saman</a>
-        <a class="btn btn-outline" href="#verkefni">Sjá verkefni</a>
+      <div class="hero-row">
+        <p class="hero-intro">Ég heiti Stefán Drengsson. Ég finn söguna í því sem þið gerið og fylgi henni alla leið: skrifa, mynda, klippi og kem henni á skjáinn.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#samband">Ræðum saman</a>
+          <a class="btn btn-outline" href="#verkefni">Sjá verkefni</a>
+        </div>
       </div>
+      <p class="hero-meta"><button class="hero-pause" type="button" aria-pressed="false" aria-label="Stöðva myndaskipti"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button>Rammar úr sjónvarpsauglýsingu Alvotech, 2025</p>
     </div>
   </section>
 
@@ -334,57 +379,62 @@
       </div>
       <div class="films">
         <article class="film film-lead">
-          <div class="film-frame"><a class="film-poster" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener" data-fb-video data-title="Alvotech með Anítu Briem" aria-label="Spila auglýsingu Alvotech"><img src="/alvotech.webp" width="1512" height="850" alt="Úr auglýsingu Alvotech: maður og barn brosandi á kajak í kvöldsól" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
+          <div class="film-frame"><a class="film-poster" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener" data-fb aria-label="Spila auglýsingu Alvotech"><img src="/alvotech.webp" width="1512" height="850" alt="Úr auglýsingu Alvotech: maður og barn brosandi á kajak í kvöldsól" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
           <h3>Alvotech með Anítu Briem</h3>
           <p>Tveggja mínútna sjónvarpsauglýsing sem sýnd var rétt fyrir Áramótaskaupið 2025.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
-          <a class="work-go" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener">Horfa á Facebook ↗</a>
         </article>
         <article class="film">
-          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/GMrCjQ1HRIU?rel=0&amp;hl=is" title="Halla Har – brautryðjandi, stikla" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <div class="film-frame"><a class="film-poster" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener" aria-label="Horfa á Náttúran kallar á RÚV"><img src="/natturan.webp" width="1080" height="607" alt="Úr þáttunum Náttúran kallar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
+          <h3>Náttúran kallar</h3>
+          <p>Heimildarþættir með Láru Ómarsdóttur, sýndir á RÚV 2026.<span class="work-role">Myndataka, klipping og öll eftirvinnsla</span></p>
+          <a class="work-go" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener">Horfa á RÚV ↗</a>
+        </article>
+        <article class="film">
+          <div class="film-frame"><a class="film-poster" href="https://www.youtube.com/watch?v=GMrCjQ1HRIU" target="_blank" rel="noopener" data-yt="GMrCjQ1HRIU" aria-label="Spila stikluna um Höllu Har"><img src="/halla-har.webp" width="1000" height="563" alt="Penslar í glösum á vinnustofu Höllu Har" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
           <h3>Halla Har – brautryðjandi</h3>
           <p>Stikla úr heimildarmynd um listakonuna Höllu Har, sem var sýnd meðal annars í Bíó Paradís.<span class="work-role">Myndataka, klipping og eftirvinnsla</span></p>
         </article>
         <article class="film">
-          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/Jb2IxfaFluo?rel=0&amp;hl=is" title="Team Spark, heimildarmynd" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <div class="film-frame"><a class="film-poster" href="https://www.youtube.com/watch?v=Jb2IxfaFluo" target="_blank" rel="noopener" data-yt="Jb2IxfaFluo" aria-label="Spila Team Spark"><img src="/team-spark.webp" width="1192" height="670" alt="Appelsínugulur kappakstursbíll Team Spark séður beint ofan frá" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
           <h3>Team Spark</h3>
           <p>Heimildarmynd um verkfræðinema Háskóla Íslands í Formula Student-keppninni á Silverstone. Sýnd á RÚV 2015.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
         </article>
         <article class="film">
-          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/y1V-9qadP1U?rel=0&amp;hl=is" title="Við erum KR, tónlistarmyndband" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <div class="film-frame"><a class="film-poster" href="https://www.youtube.com/watch?v=y1V-9qadP1U" target="_blank" rel="noopener" data-yt="y1V-9qadP1U" aria-label="Spila Við erum KR"><img src="/kr.webp" width="948" height="533" alt="KR-fáni blaktir við stúkuna" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
           <h3>Við erum KR (Öll sem eitt)</h3>
           <p>Tónlistarmyndband við stuðningsmannalag KR eftir Bubba Morthens, flutt af honum og Selmu Björnsdóttur. Unnið fyrir Alvotech 2022.<span class="work-role">Framleiðsla, myndataka og klipping</span></p>
         </article>
       </div>
 
-      <h3 class="sub-head">Sjónvarp</h3>
-      <ul class="work-list">
-        <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/kveikur/27726/88d9nh" target="_blank" rel="noopener">
-          <h4>Samherjaskjölin</h4>
-          <div><p>Tvöfaldur þáttur Kveiks um starfsemi Samherja í Namibíu, unninn í samstarfi við Al Jazeera Investigates og Stundina. Hlaut Blaðamannaverðlaunin 2019.<span class="work-role">Rannsóknarvinna, framleiðsla, myndataka og klipping</span></p><span class="work-go">Horfa á RÚV ↗</span></div>
-        </a></li>
-        <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener">
-          <h4>Náttúran kallar</h4>
-          <div><p>Heimildarþættir með Láru Ómarsdóttur, sýndir á RÚV 2026.<span class="work-role">Myndataka, klipping og öll eftirvinnsla</span></p><span class="work-go">Horfa á RÚV ↗</span></div>
-        </a></li>
-        <li><a class="work-row" href="https://www.facebook.com/reel/476888183114" target="_blank" rel="noopener">
-          <h4>Ævintýraboxið</h4>
-          <div><p>Tíu þátta sería um útiveru og hreyfingu, sýnd á ÍNN.<span class="work-role">Framleiðsla, myndataka, klipping og markaðsmál</span></p><span class="work-go">Horfa á kynningu ↗</span></div>
-        </a></li>
-      </ul>
+      <a class="headline-work" href="https://www.ruv.is/sjonvarp/spila/kveikur/27726/88d9nh" target="_blank" rel="noopener">
+        <h3>Samherjaskjölin</h3>
+        <div>
+          <span class="award">Blaðamannaverðlaunin 2019</span>
+          <div class="hw"><p>Tvöfaldur þáttur Kveiks um starfsemi Samherja í Namibíu, unninn í samstarfi við Al Jazeera Investigates og Stundina.</p><span class="work-role">Rannsóknarvinna, framleiðsla, myndataka og klipping</span><span class="work-go">Horfa á RÚV ↗</span></div>
+        </div>
+      </a>
+
+      <div class="films more-work">
+        <article class="film">
+          <h3>Ævintýraboxið</h3>
+          <div><p>Tíu þátta sería um útiveru og hreyfingu, sýnd á ÍNN.<span class="work-role">Framleiðsla, myndataka, klipping og markaðsmál</span></p>
+          <a class="work-go" href="https://www.facebook.com/reel/476888183114" target="_blank" rel="noopener">Horfa á kynningu ↗</a></div>
+        </article>
+      </div>
 
       <h3 class="sub-head">Vefir</h3>
       <div class="sites">
+        <a class="site-card" href="https://www.rafberg.is/" target="_blank" rel="noopener">
+          <img src="/vefur-rafberg.webp" width="1373" height="772" alt="Forsíða rafberg.is" loading="lazy">
+          <h4>Rafberg</h4>
+          <p>Vefur fyrir rafvirkjameistara í Kópavogi, á íslensku og ensku. Gestir kveikja og slökkva ljósin á síðunni sjálfir.</p>
+          <span class="work-go">Skoða rafberg.is ↗</span>
+        </a>
         <a class="site-card" href="https://www.hjartaheimar.is/" target="_blank" rel="noopener">
           <img src="/vefur-hjartaheimar.webp" width="1373" height="731" alt="Forsíða hjartaheimar.is" loading="lazy">
           <h4>Hjartaheimar</h4>
           <p>Vefur fyrir jóga, vatnsmeðferð og heilun, á íslensku og ensku. Gestir bóka tíma beint af forsíðunni.</p>
           <span class="work-go">Skoða hjartaheimar.is ↗</span>
-        </a>
-        <a class="site-card" href="https://www.harlausnir.is/" target="_blank" rel="noopener">
-          <img src="/vefur-harlausnir.webp" width="1373" height="731" alt="Forsíða harlausnir.is" loading="lazy">
-          <h4>Rakarastofan Hárlausnir</h4>
-          <p>Vefur fyrir rakarastofu í Reykjavík, á íslensku og ensku. Bókunin er það fyrsta sem mætir manni.</p>
-          <span class="work-go">Skoða harlausnir.is ↗</span>
         </a>
       </div>
 
@@ -392,11 +442,18 @@
     </div>
   </section>
 
-  <section id="thjonusta" class="alt section-border-top">
+  <section class="onsite">
+    <picture><source media="(max-width:859px)" srcset="/gullsmidur-m.webp"><img src="/gullsmidur.webp" width="1612" height="907" alt="Gullsmiður á verkstæði sínu, úr auglýsingu Alvotech" loading="lazy"></picture>
+    <div class="container"><div>
+      <h2><span>Gervigreind getur búið til mynd.</span> <span>Ég mæti á staðinn.</span></h2>
+      <p>Ég hef áhuga á samtalinu, handverkinu og óvæntu augnablikunum. Þau verða bara til þar sem fólkið er.</p>
+    </div></div>
+  </section>
+
+  <section id="thjonusta" class="paper">
     <div class="container">
       <div class="section-head">
         <h2>Hvað getum við skapað saman?</h2>
-        <p class="lede">Gervigreind getur búið til mynd. Ég hef áhuga á því sem gerist þegar maður mætir á staðinn: samtalinu, handverkinu og óvæntu augnablikunum.</p>
       </div>
       <div class="service-list">
         <div class="service-row">
@@ -420,10 +477,11 @@
     </div>
   </section>
 
-  <section id="um-mig" class="section-border-top">
+  <section id="um-mig">
     <div class="container about-grid">
-      <h2>Þú vinnur beint með mér.</h2>
+      <img class="about-photo" src="/hero-1440.webp" srcset="/hero-800.webp 800w, /hero-1440.webp 1440w" sizes="(max-width:899px) 100vw, 540px" width="1440" height="1440" alt="Stefán Drengsson" loading="lazy">
       <div class="about-copy">
+        <h2>Þú vinnur beint með mér.</h2>
         <p class="about-lead">Ég er kvikmyndagerðarmaður, ljósmyndari og blaðamaður í Reykjavík. Bakgrunnur minn er í rannsóknarblaðamennsku, heimildagerð og miðlun fyrir fyrirtæki.</p>
         <p>Ég starfaði við rannsóknarþáttinn Kveik á RÚV, meðal annars við umfjöllunina um Samherjaskjölin, og er einn höfunda bókarinnar <em>Ekkert að fela</em>. Síðar sá ég um myndbandagerð og stafrænt efni hjá Alvotech. Sú reynsla hefur kennt mér að finna söguna, spyrja réttu spurninganna og gera flókin viðfangsefni skiljanleg.</p>
         <p>Það sem heillar mig mest er að kynnast fólki og uppgötva hvað skiptir það máli. Sú forvitni fylgir mér í hvert verkefni, hvort sem það er myndband, ljósmynd eða vefsíða sem á að sýna hver þú ert.</p>
@@ -491,20 +549,52 @@
 </div>
 
 <script>
-// The Alvotech film only contacts Facebook once someone presses play. Without JS it is a plain link.
-document.querySelectorAll('[data-fb-video]').forEach(function(link){
+// Films play on the page, but nothing loads from YouTube or Facebook until someone presses play.
+// Without JavaScript every film is a plain link.
+document.querySelectorAll('[data-yt],[data-fb]').forEach(function(link){
   link.addEventListener('click', function(e){
     if(e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    var box = link.parentNode, f = document.createElement('iframe');
-    f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(link.href) + '&show_text=false&autoplay=true&mute=false&width=' + Math.round(box.clientWidth);
-    f.title = link.getAttribute('data-title');
+    var box = link.parentNode, f = document.createElement('iframe'), yt = link.getAttribute('data-yt');
+    f.src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&hl=' + document.documentElement.lang
+      : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(link.href) + '&show_text=false&autoplay=true&mute=false&width=' + Math.round(box.clientWidth);
+    f.title = link.getAttribute('aria-label');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     box.replaceChild(f, link);
     f.focus();
   });
 });
+// The opening: hard cuts between frames, like an edit. Stops for reduced motion, a pause, or when out of view.
+(function(){
+  var box = document.querySelector('.hero-frames'), btn = document.querySelector('.hero-pause');
+  if(!box || !btn) return;
+  var imgs = [].slice.call(box.querySelectorAll('img')), at = 0, timer, seen = true;
+  var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cut(){
+    var next = (at + 1) % imgs.length;
+    if(!imgs[next].complete || !imgs[next].naturalWidth) return;
+    imgs[at].classList.remove('is-on'); imgs[next].classList.add('is-on'); at = next;
+  }
+  function sync(){
+    clearInterval(timer);
+    btn.setAttribute('aria-pressed', String(paused));
+    box.classList.toggle('is-paused', paused);
+    if(!paused && seen) timer = setInterval(cut, 2800);
+  }
+  btn.addEventListener('click', function(){ paused = !paused; sync(); });
+  window.addEventListener('load', function(){
+    imgs.forEach(function(i){ if(i.dataset.src){ i.srcset = i.dataset.srcset; i.src = i.dataset.src; } });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen = e[0].isIntersecting; sync(); }).observe(box);
+    sync();
+  });
+})();
+(function(){
+  var h = document.querySelector('.site-header');
+  function f(){ h.classList.toggle('is-top', scrollY < 40); }
+  f(); addEventListener('scroll', f, {passive:true});
+})();
 document.getElementById('year').textContent = new Date().getFullYear();
 (function(){
   var toggle = document.querySelector('[data-nav-toggle]');
@@ -548,7 +638,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 (function(){
   var bar = document.querySelector('.mobile-cta-bar');
-  var targets = document.querySelectorAll('.hero-actions, .contact-band');
+  var targets = document.querySelectorAll('.hero, .contact-band');
   if(!bar || !targets.length || !('IntersectionObserver' in window)) return;
   var seen = new Set();
   var io = new IntersectionObserver(function(entries){
