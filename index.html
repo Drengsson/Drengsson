@@ -174,19 +174,25 @@
 
   .film-frame{ position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
   .film-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .film-poster{ position:absolute; inset:0; display:block; }
+  .film-poster img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .film-poster span{ position:absolute; left:24px; bottom:24px; width:84px; height:84px; border-radius:50%; background:rgba(0,0,0,.6); display:grid; place-items:center; transition:background-color .15s ease; }
+  .film-poster:hover span,.film-poster:focus-visible span{ background:#000; }
+  .film-poster svg{ width:30px; height:30px; margin-left:5px; fill:var(--fg); }
+  @media (max-width:640px){ .film-poster span{ left:14px; bottom:14px; width:56px; height:56px; } .film-poster svg{ width:24px; height:24px; } }
   .films{ display:grid; grid-template-columns:1fr; gap:clamp(40px, 6vw, 64px) 32px; }
   .film h3,.site-card h4{ font-family:var(--serif); font-weight:400; line-height:1.1; margin-bottom:0; margin-top:20px; font-size:clamp(1.4rem, 2.4vw, 1.75rem); }
   .film p,.site-card p{ margin-top:8px; color:var(--muted); font-size:1rem; max-width:58ch; }
   .work-role{ display:block; margin-top:6px; font-size:.9rem; color:var(--muted-dim); }
-  @media (min-width:820px){ .films{ grid-template-columns:1fr 1fr; } .film-lead{ grid-column:1/-1; } .film-lead h3{ font-size:2.1rem; } }
+  @media (min-width:820px){ .films{ grid-template-columns:repeat(3, 1fr); } .film:not(.film-lead) h3{ font-size:1.4rem; } .film-lead{ grid-column:1/-1; } .film-lead h3{ font-size:2.1rem; } }
 
   .sub-head{ margin-top:clamp(64px, 9vw, 104px); margin-bottom:24px; font-size:clamp(1.5rem, 2.6vw, 1.9rem); }
   .work-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
   .work-row{ display:grid; grid-template-columns:1fr; gap:8px 48px; padding:28px 0; border-bottom:1px solid var(--line); text-decoration:none; }
   .work-row h4{ font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem, 2.8vw, 2.1rem); line-height:1.15; margin:0; }
   .work-row p{ color:var(--muted); font-size:1rem; max-width:56ch; }
-  .work-go{ display:inline-block; margin-top:12px; font-size:.95rem; color:var(--fg); border-bottom:1px solid var(--line); transition:border-color .15s ease; }
-  .work-row:hover .work-go,.work-row:focus-visible .work-go{ border-color:var(--fg); }
+  .work-go{ display:inline-block; text-decoration:none; margin-top:12px; font-size:.95rem; color:var(--fg); border-bottom:1px solid var(--line); transition:border-color .15s ease; }
+  .work-row:hover .work-go,.work-row:focus-visible .work-go,a.work-go:hover{ border-color:var(--fg); }
   @media (min-width:820px){ .work-row{ grid-template-columns:1fr 1.25fr; } }
 
   .sites{ display:grid; grid-template-columns:1fr; gap:40px 32px; }
@@ -328,9 +334,10 @@
       </div>
       <div class="films">
         <article class="film film-lead">
-          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/y1V-9qadP1U?rel=0&amp;hl=is" title="Við erum KR, tónlistarmyndband" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-          <h3>Við erum KR (Öll sem eitt)</h3>
-          <p>Tónlistarmyndband við stuðningsmannalag KR eftir Bubba Morthens, flutt af honum og Selmu Björnsdóttur. Unnið fyrir Alvotech 2022.<span class="work-role">Framleiðsla, myndataka og klipping</span></p>
+          <div class="film-frame"><a class="film-poster" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener" data-fb-video data-title="Alvotech með Anítu Briem" aria-label="Spila auglýsingu Alvotech"><img src="/alvotech.webp" width="1512" height="850" alt="Úr auglýsingu Alvotech: maður og barn brosandi á kajak í kvöldsól" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
+          <h3>Alvotech með Anítu Briem</h3>
+          <p>Tveggja mínútna sjónvarpsauglýsing sem sýnd var rétt fyrir Áramótaskaupið 2025.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
+          <a class="work-go" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener">Horfa á Facebook ↗</a>
         </article>
         <article class="film">
           <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/GMrCjQ1HRIU?rel=0&amp;hl=is" title="Halla Har – brautryðjandi, stikla" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -342,17 +349,18 @@
           <h3>Team Spark</h3>
           <p>Heimildarmynd um verkfræðinema Háskóla Íslands í Formula Student-keppninni á Silverstone. Sýnd á RÚV 2015.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p>
         </article>
+        <article class="film">
+          <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/y1V-9qadP1U?rel=0&amp;hl=is" title="Við erum KR, tónlistarmyndband" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <h3>Við erum KR (Öll sem eitt)</h3>
+          <p>Tónlistarmyndband við stuðningsmannalag KR eftir Bubba Morthens, flutt af honum og Selmu Björnsdóttur. Unnið fyrir Alvotech 2022.<span class="work-role">Framleiðsla, myndataka og klipping</span></p>
+        </article>
       </div>
 
-      <h3 class="sub-head">Sjónvarp og auglýsingar</h3>
+      <h3 class="sub-head">Sjónvarp</h3>
       <ul class="work-list">
         <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/kveikur/27726/88d9nh" target="_blank" rel="noopener">
           <h4>Samherjaskjölin</h4>
           <div><p>Tvöfaldur þáttur Kveiks um starfsemi Samherja í Namibíu, unninn í samstarfi við Al Jazeera Investigates og Stundina. Hlaut Blaðamannaverðlaunin 2019.<span class="work-role">Rannsóknarvinna, framleiðsla, myndataka og klipping</span></p><span class="work-go">Horfa á RÚV ↗</span></div>
-        </a></li>
-        <li><a class="work-row" href="https://www.facebook.com/reel/770685162713562" target="_blank" rel="noopener">
-          <h4>Alvotech með Anítu Briem</h4>
-          <div><p>Tveggja mínútna sjónvarpsauglýsing sem sýnd var rétt fyrir Áramótaskaupið 2025.<span class="work-role">Handrit, framleiðsla, myndataka og klipping</span></p><span class="work-go">Horfa á Facebook ↗</span></div>
         </a></li>
         <li><a class="work-row" href="https://www.ruv.is/sjonvarp/spila/natturan-kallar/36708/au2ci6" target="_blank" rel="noopener">
           <h4>Náttúran kallar</h4>
@@ -483,6 +491,20 @@
 </div>
 
 <script>
+// The Alvotech film only contacts Facebook once someone presses play. Without JS it is a plain link.
+document.querySelectorAll('[data-fb-video]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    if(e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var box = link.parentNode, f = document.createElement('iframe');
+    f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(link.href) + '&show_text=false&autoplay=true&mute=false&width=' + Math.round(box.clientWidth);
+    f.title = link.getAttribute('data-title');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.replaceChild(f, link);
+    f.focus();
+  });
+});
 document.getElementById('year').textContent = new Date().getFullYear();
 (function(){
   var toggle = document.querySelector('[data-nav-toggle]');
